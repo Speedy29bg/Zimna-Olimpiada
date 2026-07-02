@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зимна Олимпиада 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+
+    <header class="app-header">
+        <div class="header-logo">
+            <span class="logo-rings">❄️</span>
+            <h1>Зимна Олимпиада 2026</h1>
+        </div>
+        <div class="user-status-area">
+            <div id="user-badge" class="badge public-badge">
+                <span class="dot"></span> <span id="user-role-text">Публичен достъп</span>
+            </div>
+            <button id="auth-btn" class="btn btn-primary">Вход</button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <nav class="app-nav">
+            <button class="nav-tab active" data-tab="rankings-tab">🏆 Състезания & Класиране</button>
+            <button class="nav-tab" data-tab="medals-tab">🥇 Медали по държави</button>
+            <button class="nav-tab" data-tab="stats-tab">📊 Статистика</button>
+            <button class="nav-tab hidden" id="athlete-nav-btn" data-tab="athlete-tab">🎿 Портал за спортисти</button>
+            <button class="nav-tab hidden" id="admin-nav-btn" data-tab="admin-tab">⚙️ Администрация</button>
+        </nav>
+
+        <main class="app-main">
+            <!-- TAB 1: RANKINGS & COMPETITIONS -->
+            <section id="rankings-tab" class="tab-content active">
+                <div class="section-header">
+                    <h2>Списък с провеждани състезания</h2>
+                    <p class="section-desc">Изберете състезание, за да видите резултатите и временното или крайно класиране.</p>
+                </div>
+                <div class="grid-layout">
+                    <div class="card-list" id="public-competitions-list">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="details-panel" id="public-results-panel">
+                        <div class="empty-state">
+                            <span class="empty-icon">🏔️</span>
+                            <h3>Няма избрано състезание</h3>
+                            <p>Моля изберете състезание от списъка вляво, за да видите класирането и медалистите.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MEDAL STANDINGS -->
+            <section id="medals-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Класиране по медали по държави</h2>
+                    <p class="section-desc">Обобщена статистика на спечелените златни, сребърни и бронзови медали.</p>
+                </div>
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="medals-table">
+                            <thead>
+                                <tr>
+                                    <th>Държава</th>
+                                    <th>🥇 Злато</th>
+                                    <th>🥈 Сребро</th>
+                                    <th>🥉 Бронз</th>
+                                    <th>Общо</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: OLYMPIC STATISTICS -->
+            <section id="stats-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Обща олимпийска статистика</h2>
+                    <p class="section-desc">Обобщени демографски и спортни данни за олимпиадата.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="stat-avg-age">0.0 г.</h3>
+                            <p>Средна възраст на участниците</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⛷️</div>
+                        <div class="stat-info">
+                            <h3 id="stat-total-athletes">0</h3>
+                            <p>Регистрирани спортисти</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏁</div>
+                        <div class="stat-info">
+                            <h3 id="stat-total-competitions">0</h3>
+                            <p>Брой състезания</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="medalist-highlight-section">
+                    <div class="card highlight-card">
+                        <h3>👶 Най-млад медалист</h3>
+                        <div id="youngest-medalist-card" class="medalist-card-content">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                    <div class="card highlight-card">
+                        <h3>🧓 Най-възрастен медалист</h3>
+                        <div id="oldest-medalist-card" class="medalist-card-content">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ATHLETE PORTAL -->
+            <section id="athlete-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Портал за състезатели</h2>
+                    <p class="section-desc">Управлявайте личния си профил и се регистрирайте за участие в олимпийските дисциплини.</p>
+                </div>
+                <div class="grid-2col">
+                    <div class="card">
+                        <h3>Личен профил</h3>
+                        <form id="athlete-profile-form" class="app-form">
+                            <div class="form-group">
+                                <label for="profile-name">Име</label>
+                                <input type="text" id="profile-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-country">Държава</label>
+                                <input type="text" id="profile-country" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-gender">Пол</label>
+                                <select id="profile-gender" required>
+                                    <option value="MALE">Мъж</option>
+                                    <option value="FEMALE">Жена</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-dob">Дата на раждане</label>
+                                <input type="date" id="profile-dob" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">Запази промените</button>
+                                <button type="button" id="delete-profile-btn" class="btn btn-danger">Изтрий профила</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Регистрация за състезания</h3>
+                        <p class="desc-text">Системата автоматично филтрира състезанията, отговарящи на вашия пол и изисквания за минимална възраст.</p>
+                        <div class="available-list-wrapper">
+                            <ul class="clean-list" id="athlete-available-competitions">
+                                <!-- Filled by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: ADMIN PORTAL -->
+            <section id="admin-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Административен панел</h2>
+                    <p class="section-desc">Управление на олимпийските състезания, състезателите и въвеждане на резултатите.</p>
+                </div>
+                <div class="admin-grid">
+                    <div class="card">
+                        <h3>Създай ново състезание</h3>
+                        <form id="create-competition-form" class="app-form">
+                            <div class="form-group">
+                                <label for="comp-name">Наименование на състезанието</label>
+                                <input type="text" id="comp-name" placeholder="напр. Слалом Мъже" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-type">Вид спорт</label>
+                                <select id="comp-type" required>
+                                    <option value="SLALOM">Ски слалом</option>
+                                    <option value="BIATHLON">Биатлон</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-gender">Пол категория</label>
+                                <select id="comp-gender" required>
+                                    <option value="MALE">Мъже</option>
+                                    <option value="FEMALE">Жени</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-minage">Минимална възраст</label>
+                                <input type="number" id="comp-minage" min="0" value="16" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-date">Дата на провеждане</label>
+                                <input type="date" id="comp-date" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Създай състезание</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Резултати и Управление</h3>
+                        <p class="desc-text">Изберете състезание, за да въведете резултати, пропуски или да приключите етап.</p>
+                        <div class="available-list-wrapper">
+                            <ul class="clean-list" id="admin-competitions-list">
+                                <!-- Filled by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN RESULT ENTRY BOX -->
+                <div class="card hidden margin-top-lg" id="admin-result-entry-panel">
+                    <!-- Dynamically drawn based on competition type and state -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal-btn">&times;</span>
+            <h3 id="modal-title">Вход в системата</h3>
+            
+            <!-- Tab switches inside modal to Register an Athlete or Log in -->
+            <div class="modal-tabs">
+                <button class="modal-tab-btn active" id="btn-show-login">Вход</button>
+                <button class="modal-tab-btn" id="btn-show-register">Нов спортист</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="app-form modal-form active">
+                <div class="form-group">
+                    <label for="login-username">Потребителско име</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Парола</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Влез</button>
+                <p class="modal-hint">Администратор: admin / admin123</p>
+            </form>
+
+            <!-- REGISTER ATHLETE FORM -->
+            <form id="register-athlete-form" class="app-form modal-form">
+                <div class="form-group">
+                    <label for="reg-name">Име и Фамилия</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-country">Държава</label>
+                    <input type="text" id="reg-country" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-gender">Пол</label>
+                    <select id="reg-gender" required>
+                        <option value="MALE">Мъж</option>
+                        <option value="FEMALE">Жена</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reg-dob">Дата на раждане</label>
+                    <input type="date" id="reg-dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-username">Потребителско име за вход</label>
+                    <input type="text" id="reg-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Парола</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <button type="submit" class="btn btn-success full-width">Регистрирай се</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>© 2026 Зимни олимпийски игри - Георги Илиев (ФАК. № F114636) - CSCB869</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
